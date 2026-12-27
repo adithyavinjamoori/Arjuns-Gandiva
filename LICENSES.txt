@@ -1,0 +1,40 @@
+GANDIVA: ASSET LICENCES
+
+Three.js, copyright 2010-2025 three.js authors, MIT licence. Full text: vendor/three-LICENSE.txt
+
+Human bodies, skeleton weights, skins, eyes, eyebrows, eyelashes and hair are made from the MakeHuman base mesh, shape
+targets and system assets, released as CC0 1.0 (public domain) by the MakeHuman team: www.makehumancommunity.org
+
+Sky panoramas and ground, stone and bark photographs: Poly Haven and ambientCG, CC0 1.0 (public domain).
+Leaf pictures and the packing of the pictures above come from the "Boris Bikes" contributors, MIT licence:
+
+MIT License
+
+Copyright (c) 2026 Boris Bikes contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Animal models (CC0, public domain, from OpenGameArt.org), re-rigged and animated for this game:
+- Old Deer Male and Deer Female, by Cestmir Dammer (CDmir)
+- Horse, by Lyndon Daniels, rigged by ChadM
+- Boar, by Teh_Bucket and Saltflower
+
+Costumes, armour, weapons, cows, elephants, peacocks, buildings, land, sounds and music were made for this game.
+Fonts Rozha One and Mukta are served by Google Fonts under the SIL Open Font Licence.
