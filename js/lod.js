@@ -1,0 +1,20 @@
+// Simpler versions of the people for far away, made from the full ones at the start: neighbouring corners are gathered into one, and thin locks of hair are left out.
+import * as THREE from '../vendor/three.module.min.js';
+/** cell: how close corners must lie to become one, in metres. Points facing different ways, or of different stuff, stay apart. */
+function gathered(g, cell) {
+  const A = g.attributes, P = A.position, N = A.normal, n = P.count, I = g.index.array, S = A.skinIndex, C = A.c, L = Object.keys(A).includes('c') && C.itemSize > 3, key = new Map(), of = new Int32Array(n), best = [];
+  for (let i = 0; i < n; i++) { const x = Math.floor(P.getX(i) / cell) + 512, y = Math.floor(P.getY(i) / cell) + 512, z = Math.floor(P.getZ(i) / cell) + 512, a = N.getX(i), b = N.getY(i), c = N.getZ(i), f = Math.abs(a) > Math.abs(b) && Math.abs(a) > Math.abs(c) ? (a > 0 ? 0 : 1) : Math.abs(b) > Math.abs(c) ? (b > 0 ? 2 : 3) : c > 0 ? 4 : 5, k = ((x * 2048 + y) * 2048 + z) * 48 + f * 8 + (L ? Math.min(7, Math.floor(C.getW(i) * 8)) : 0); let j = key.get(k); if (j === undefined) { key.set(k, j = best.length); best.push([0, 0, 0, 0, 0, 1e9]); } const q = best[j]; q[0] += P.getX(i); q[1] += P.getY(i); q[2] += P.getZ(i); q[3]++; of[i] = j; }
+  for (let i = 0; i < n; i++) { const q = best[of[i]], d = (P.getX(i) - q[0] / q[3]) ** 2 + (P.getY(i) - q[1] / q[3]) ** 2 + (P.getZ(i) - q[2] / q[3]) ** 2; if (d < q[5]) { q[5] = d; q[4] = i; } }
+  const out = []; for (let i = 0; i < I.length; i += 3) { const a = of[I[i]], b = of[I[i + 1]], c = of[I[i + 2]]; if (a !== b && b !== c && a !== c) out.push(best[a][4], best[b][4], best[c][4]); } return out;
+}
+/** Leaves out whole locks: of the small loose pieces only the share k stays. */
+function thinned(g, k) { const I = g.index.array, n = g.attributes.position.count, up = Int32Array.from({ length: n }, (_, i) => i), top = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let i = 0; i < I.length; i += 3) { const a = top(I[i]); up[top(I[i + 1])] = a; up[top(I[i + 2])] = a; } const size = new Map(); for (let i = 0; i < I.length; i += 3) { const a = top(I[i]); size.set(a, (size.get(a) || 0) + 1); } const keep = new Map(); let c = 0; for (const [a, s] of size) keep.set(a, s > 160 || (c += k) >= 1 && (c -= 1, true)); const out = []; for (let i = 0; i < I.length; i += 3) if (keep.get(top(I[i]))) out.push(I[i], I[i + 1], I[i + 2]); return out; }
+const made = new WeakMap();
+/** [as it is, for the middle distance, for far away]. They share every number with the full one; only the list of triangles is new. */
+export function steps3(g, hair) { let L = made.get(g); if (L) return L; const like = I => { const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(I); q.boundingSphere = g.boundingSphere; return q; }; L = [g, like(hair ? thinned(g, .6) : gathered(g, .014)), like(hair ? thinned(g, .3) : gathered(g, .034))]; made.set(g, L); return L; }
+/** Once, when everything stands in the scene: a material shared by single things and by crowds of copies would be set up afresh twice in every picture, and so would the one that draws shadows. Each kind gets its own. */
+export function settle(scene) {
+  const single = new Set(), own = new Map(), dark = new Map(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material)) single.add(o.material); });
+  scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; if (o.isInstancedMesh && single.has(o.material)) { let m = own.get(o.material); if (!m) { const a = o.material; own.set(a, m = a.clone()); m.onBeforeCompile = a.onBeforeCompile; m.customProgramCacheKey = a.customProgramCacheKey; } o.material = m; }
+    const kind = o.isSkinnedMesh ? 's' : o.isInstancedMesh ? 'i' : ''; if (!kind || o.customDepthMaterial) return; const m = o.material, cut = m.alphaTest > 0, k = kind + (cut ? m.uuid : ''); let d = dark.get(k); if (!d) dark.set(k, d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: cut ? m.map : null, alphaTest: cut ? m.alphaTest : 0 })); o.customDepthMaterial = d; });
+}

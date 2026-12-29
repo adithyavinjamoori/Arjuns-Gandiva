@@ -1,5 +1,5 @@
 // The chapters of Arjuna's story, retold from the Mahabharata, and what people say.
-import { PLACES as P } from './world.js';
+import { PLACES as P } from './world.js'; import { SPOTS } from './trials.js'; import { DEEDS } from './deeds.js';
 /** Each step waits for one thing: go (reach a place), talk, ask (choose an answer), or do (a task the game watches). */
 export const CHAPTERS = [
   { name: 'The eye of the bird', at: [-425, -148], steps: [
@@ -11,7 +11,20 @@ export const CHAPTERS = [
     { who: 'drona', talk: [['Drona', 'You have the eye. But an archer who stays on the ground sees only half the world.'], ['Drona', 'Climb the old wall by the trees, and ring the bell on top of it.']] },
     { do: 'Climb the old wall and ring the bell', task: 'bell', at: [-462, -166], how: 4 },
     { go: 'Go back to Drona', at: [-431, -180], r: 7 },
-    { who: 'drona', talk: [['Drona', 'I heard it from here. In all my years I have not taught another like you.'], ['Drona', 'I give you the Agni astra, the arrow of fire. Its strength is your tejas, your inner light. Use it only against those who do harm.'], ['Drona', 'Now ride to Panchala. King Drupada has set a test that no archer has passed.']], gift: 'agni' },
+    { who: 'drona', talk: [['Drona', 'I heard it from here. Good. Now your real training begins.'], ['Drona', 'An enemy does not hang still like an owl. Break every pot while it swings, and stay behind the rope.']] },
+    { do: 'Break the swinging pots (optional)', task: 'pots', how: 6 },
+    { who: 'drona', near: 1, won: 1, talk: [['Drona', 'Every pot! Your hand is quick. Is your mind?']] },
+    { who: 'drona', near: 1, talk: [['Drona', 'Now listen well. These five bells will sing to you. Listen, and answer with your arrows in the same order.']] },
+    { do: 'Answer the song of the bells', task: 'song', how: 7 },
+    { who: 'drona', near: 1, talk: [['Drona', 'You eat in the dark, Arjuna, and your hand still finds your mouth. So why should an arrow need light?'], ['Drona', 'Come back when the sun is down. Shoot at what you hear.']] },
+    { do: 'Shoot the ringing bell in the dark', task: 'dark', how: 8, time: 'night' },
+    { who: 'drona', near: 1, time: 'dawn', talk: [['Drona', 'I have nothing more to teach you about aim.'], ['Arjuna', 'Teacher, someone else is shooting behind the huts. I heard the string all night.'], ['Drona', 'Then go and see who it is.']] },
+    { go: 'Find the other archer behind the huts', at: [-441, -228], r: 5.5 },
+    { who: 'eklavya', talk: [['Eklavya', 'Prince Arjuna. I am Eklavya, from the forest. No one would teach me, so I made a teacher out of clay.'], ['Arjuna', 'You learned all this from a statue?'], ['Eklavya', 'From the statue, and from ten thousand arrows. Shall we see who is faster? One pot in the air, two bows.']] },
+    { do: 'Beat Eklavya to the flying pots (optional)', task: 'contest', how: 9 },
+    { who: 'eklavya', won: 1, talk: [['Eklavya', 'You won, prince. But you had to work for it.'], ['Arjuna', 'I have never had to shoot so fast. You are the best I have met, Eklavya, and I will tell everyone so.'], ['Eklavya', 'Then we are brothers of the bow. Go well.']] },
+    { go: 'Go back to Drona', at: [-431, -180], r: 7 },
+    { who: 'drona', talk: [['Drona', 'So you have met Eklavya. Remember this day: there is always another archer. In all my years I have not taught another like you.'], ['Drona', 'I give you the Agni astra, the arrow of fire. Its strength is your tejas, your inner light. Use it only against those who do harm.'], ['Drona', 'Now ride to Panchala. King Drupada has set a test that no archer has passed.']], gift: 'agni' },
   ] },
   { name: 'Smoke on the road', at: [-425, -145], steps: [
     { do: 'Whistle for your horse and climb on', task: 'mount', how: 2, small: 1 },
@@ -20,22 +33,36 @@ export const CHAPTERS = [
     { who: 'trader', talk: [['The trader', 'They came out of the trees. Your guards held them, but not for long.'], ['Arjuna', 'Why here? This road was always safe.'], ['The trader', 'Every road was safe, once. Go on to Panchala, prince. King Drupada is asking for you.'], ['The trader', 'Take this with you. My father guarded these roads, and he laid two arrows on one string. See, like this.']], gift: 'twin' },
     { talk: [['The trader', 'Look, on the road! Two of them are running off with our gold!'], ['Arjuna', 'If I stop one, the other will run for his life. So I will stop them both.']] },
     { do: 'Stop both thieves before they get away', task: 'thieves', at: [-86, -56], how: 5 },
+    { talk: [['The trader', 'You brought it all back! But there are more of them along this road, and we have one cart left.'], ['Arjuna', 'Then I will walk beside it. Stay close to the wheels, whatever happens.']] },
+    { do: "Guard the traders' cart to the bridge road", task: 'cart', how: 11 },
+    { talk: [['The trader', 'From here the road is open. We will tell everyone who walked beside us.'], ['Arjuna', 'Three attacks on one small cart. Someone is giving these bandits orders.']] },
   ] },
   { name: 'The fish on the wheel', at: [262, 344], steps: [
     { go: 'Ride into the arena at Panchala', at: [428, 368], r: 13 },
     { who: 'drupada', talk: [['King Drupada', 'Welcome, archer. High on that pole a golden fish turns on a wheel.'], ['King Drupada', 'Kings have come from every land, and every one has missed. Strike the fish in the eye.'], ['Draupadi', 'Watch how it turns in the water below, and let your arrow go a moment early.']] },
     { do: 'Hit the eye of the turning fish', task: 'fish', at: [P.arena.x, P.arena.z], how: 3 },
     { who: 'draupadi', talk: [['King Drupada', 'The fish has fallen! Sound the conches!'], ['Draupadi', 'I have waited for an archer who looks before he shoots. This garland is yours.'], ['King Drupada', 'Take the Vayu astra too, the arrow of the wind. And hurry north: raiders are at the pastures of King Virata.']], gift: 'vayu' },
+    { who: 'karna', near: 1, talk: [['Karna', 'One fish on a wheel, and they blow conches for you. I am Karna. I can do everything you did today, and do it better.'], ['Arjuna', 'Then show me. I do not turn away from a fair match.'], ['Karna', 'Five lamps for you, five for me. Whoever sits in the dark first has lost. My arrows carry the light of the sun, prince. Stop them if you can.']] },
+    { do: "Put out Karna's lamps before he puts out yours (optional)", task: 'karna', how: 10 },
+    { who: 'karna', won: 1, near: 1, talk: [['Karna', 'So. There is one man on this earth who can stand against me.'], ['Arjuna', 'You shoot like the sun itself, Karna. I wish we stood on the same side.'], ['Karna', 'We do not. But I will remember that you said it.']] },
     { do: 'Free the prisoners on the north road', task: 'camp', at: [462, 210] },
-    { talk: [['A prisoner', 'They were taking us to the raiders in the pastures. There are far more of them there.'], ['Arjuna', 'Go to Panchala, all of you. The gates are open. I will see to the raiders.']] },
+    { talk: [['A prisoner', 'They were taking us to the raiders in the pastures. There are far more of them there.'], ['Arjuna', 'Go to Panchala, all of you. The gates are open. I will see to the raiders.'], ['A prisoner', 'Prince, behind you! That is Vakra himself!']] },
+    { do: 'Defeat Vakra, the bandit commander', task: 'vakra', how: 12 },
+    { talk: [['Arjuna', 'A black iron arrowhead in his belt. No smith in this land makes such a thing.'], ['A prisoner', 'All their leaders carry one. They get them from the black fort in the north.']] },
   ] },
   { name: "Virata's cattle", at: [352, 367], steps: [
+    { talk: [['A rider of Virata', 'Prince Arjuna! The raiders at our pastures never leave their horses. An archer on foot cannot catch them.'], ['Arjuna', 'Then I will learn to shoot from the saddle on the way. Put your water pots on the posts along the road.']] },
+    { do: 'Break the pots from the saddle (optional)', task: 'saddle', how: 13 },
     { go: 'Ride north to the pastures', at: [436, 62], r: 26 },
     { talk: [['Prince Uttara', 'They came at dawn, Arjuna! So many of them, and I am only one prince.'], ['Arjuna', 'Then stay behind me, Uttara. There are many of them, so I will send many arrows.']], gift: 'many' },
     { do: 'Drive off the raiders', task: 'raid', at: [430, -20] },
     { who: 'uttara', talk: [['Prince Uttara', 'They ran! Every cow is safe. I will tell everyone I helped.'], ['Arjuna', 'You stood your ground, prince. That was help.'], ['Prince Uttara', 'My father sends you the Varuna astra, the arrow of water. It slows whoever it touches.']], gift: 'varuna' },
     { who: 'uttara', talk: [['Prince Uttara', 'And there is this. I climbed the old shami tree and found a bow wrapped in hide. It shines like the sun, and not one of us can bend it.'], ['Arjuna', 'Gandiva. I have waited a long time to hold it.']], gift: 'gandiva' },
-    { talk: [['Prince Uttara', 'One raider got away on a fast horse! If he reaches the white mountain, they will close the road.'], ['Arjuna', 'Then I will be there before him.']] },
+    { talk: [['Prince Uttara', 'Look there! One of them is riding for the black fort, with a message in his bag!'], ['Arjuna', 'He must not deliver it. Come, my friend, run!']] },
+    { do: 'Catch the rider before he reaches the black fort', task: 'chase', how: 14 },
+    { talk: [['Arjuna', 'The same black arrowhead, pressed into the seal. So the fort commands them all.']] },
+    { cut: [424, -34, 1.57] },
+    { talk: [['Prince Uttara', 'You are back, and just in time! Another one got away on a fast horse! If he reaches the white mountain, they will close the road.'], ['Arjuna', 'Then I will be there before him.']] },
     { do: 'Gallop along the river road before time runs out', task: 'race', at: [330, -20] },
   ] },
   { name: 'The hunter of Indrakila', at: [330, -20], steps: [
@@ -70,7 +97,7 @@ export const SAY = {
   help: ['Help! Prince Arjuna!', 'Please, somebody!', 'They want the grain. Let them take it!'], thanks: ['You came back for me. Thank you.', 'I can stand. Bless you, prince.', 'I thought that was the end.'], lost: ['Where did he go?', 'He was right here.', 'Look behind the rocks!', 'Come out, archer.'], trader: ['We will mend the cart. You have done enough.'],
   city: ['Pranam, Arjuna! The whole street saw you ride in.', 'The mangoes are sweet today. Take one, prince.', 'My son wants a bow now. Thank you very much.', 'Is it true you can shoot with both hands?', 'They say the palace floor looks like water. My uncle took off his sandals.', 'Mind the cows, prince. They were here first.'],
   wild: ['Bandits wait on the forest roads. Go carefully.', 'I heard a hunter lives on the white mountain.', 'Lotuses bloom where the land is quiet. I have seen a few glow.', 'The river is cold, but the bridge is far.'],
-  hurt: ['Prince! That arrow is for enemies!', 'Is this dharma, Arjuna?', 'Look where you aim!'], drona: ['Practise, even on the days you do not want to.'], drupada: ['No one else will ever hit that fish.'], draupadi: ['Ride safely. And look before you shoot.'], uttara: ['I was not afraid. The horses were afraid.'], yudhishthira: ['Do what is right, even when it is slow.'], guard: ['All is calm, prince.', 'The gate stands open to you.'],
+  hurt: ['Prince! That arrow is for enemies!', 'Is this dharma, Arjuna?', 'Look where you aim!'], drona: ['Practise, even on the days you do not want to.'], drupada: ['No one else will ever hit that fish.'], draupadi: ['Ride safely. And look before you shoot.'], karna: ['The sun rises for everyone, prince. Even for a charioteer\'s son.'], eklavya: ['The clay teacher never praises me. That is why I practise.'], uttara: ['I was not afraid. The horses were afraid.'], yudhishthira: ['Do what is right, even when it is slow.'], guard: ['All is calm, prince.', 'The gate stands open to you.'],
 };
 export const LOTUS = [[-266, 286], [-452, -214], [-196, 184], [-60, -78], [18, 470], [132, 300], [508, 402], [388, -58], [470, -196], [-118, -414], [92, -604], [560, -520]];
 /** The screen shown when Arjuna earns something: what it does, and how to use it (with a keyboard, on a phone). # is the number of the astra. */
@@ -84,4 +111,4 @@ export const ABOUT = {
   pashupata: { kind: 'New divine arrow', name: 'Pashupata, the arrow of light', does: 'The strongest of all. A pillar of light strikes every enemy for a long way around.', use: ['Press #, then shoot. It takes the whole gold bar, so save it.', 'Tap Astra until it says Pashupata, then shoot. It takes the whole gold bar, so save it.'] },
 };
 /** Where each task begins when it is picked from the testing page: x, z, facing. */
-export const STARTS = { bird: [-431, -181, 0], bell: [-446, -172, 1.4], mount: [-425, -145, 0], rescue: [-160, -48, -1.3], thieves: [-104, -56, -1.6], fish: [428, 368, -1.57], camp: [448, 246, -.4], raid: [436, 45, 0], race: [352, -20, 1.5708], boar: [58, -589, -1.2], hunter: [58, -589, -1.2], climb: [562.4, -426, -.45], gate: [568, -441, -1.5], fort: [590, -441, 0] };
+export const STARTS = { ...SPOTS, ...DEEDS, bird: [-431, -181, 0], bell: [-446, -172, 1.4], mount: [-425, -145, 0], rescue: [-160, -48, -1.3], thieves: [-104, -56, -1.6], fish: [428, 368, -1.57], camp: [448, 246, -.4], raid: [436, 45, 0], race: [352, -20, 1.5708], boar: [58, -589, -1.2], hunter: [58, -589, -1.2], climb: [562.4, -426, -.45], gate: [568, -441, -1.5], fort: [590, -441, 0] };
