@@ -4,6 +4,7 @@ Three.js, copyright 2010-2025 three.js authors, MIT licence. Full text: vendor/t
 
 Human bodies, skeleton weights, skins, eyes, eyebrows, eyelashes and hair are made from the MakeHuman base mesh, shape
 targets and system assets, released as CC0 1.0 (public domain) by the MakeHuman team: www.makehumancommunity.org
+(the shape targets used for Arjuna are kept in tools/makehuman)
 
 Sky panoramas and ground, stone and bark photographs: Poly Haven and ambientCG, CC0 1.0 (public domain).
 Leaf pictures and the packing of the pictures above come from the "Boris Bikes" contributors, MIT licence:
@@ -30,6 +31,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+Walking and running: made from motions 35_01, 35_17 and 09_05 of the CMU Graphics Lab Motion Capture Database
+(mocap.cs.cmu.edu), in Bruce Hahne's BVH conversion. "This data is free for use in research and commercial projects
+worldwide." The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding
+from NSF EIA-0196217.
 
 Animal models (CC0, public domain, from OpenGameArt.org), re-rigged and animated for this game:
 - Old Deer Male and Deer Female, by Cestmir Dammer (CDmir)

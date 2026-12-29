@@ -1,0 +1,2 @@
+# trial faces, rebuilt with: node tools/bake.mjs --face=n .claude/faces
+.claude/faces/
