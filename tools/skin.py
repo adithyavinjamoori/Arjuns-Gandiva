@@ -3,7 +3,7 @@ python tools/skin.py <ink.json> <out.webp> [<relief.webp>]"""
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-INK = {'hair': (24, 15, 11), 'stub': (40, 28, 23), 'shade': (70, 36, 22), 'light': (205, 158, 118), 'lip': (128, 78, 58), 'scar': (176, 118, 92), 'scarline': (214, 160, 132), 'red': (150, 24, 16)}
+INK = {'blood': (150, 62, 44), 'hair': (24, 15, 11), 'stub': (40, 28, 23), 'shade': (70, 36, 22), 'light': (205, 158, 118), 'lip': (128, 78, 58), 'scar': (176, 118, 92), 'scarline': (214, 160, 132), 'red': (150, 24, 16)}
 d = json.load(open(sys.argv[1])); src = Image.open('tools/skin-hero-plain.webp').convert('RGB'); W, H = src.size
 box = (1390, 560, 2048, 1488); K = 4; w, h = (box[2] - box[0]) * K, (box[3] - box[1]) * K
 px = lambda u, v: ((u * W - box[0]) * K, ((1 - v) * H - box[1]) * K)

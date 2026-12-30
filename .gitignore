@@ -1,2 +1,4 @@
 # trial faces, rebuilt with: node tools/bake.mjs --face=n .claude/faces
 .claude/faces/
+# working files for Blender, made again by tools/blender
+.blender/

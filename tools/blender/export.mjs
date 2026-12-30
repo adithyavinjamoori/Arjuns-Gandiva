@@ -1,0 +1,7 @@
+// Workshop script, not part of the game: hands a person over to Blender as plain numbers.   node tools/blender/export.mjs arjuna .blender
+import { readFileSync, writeFileSync } from 'node:fs';
+const at = p => new URL(p, import.meta.url), [who = 'arjuna', out = '.blender', from = ''] = process.argv.slice(2), { unpack } = await import('../../js/men.js');
+const raw = Buffer.from(JSON.parse(readFileSync(from || at('../../assets/men/men.json'), 'utf8')).men, 'base64'), m = unpack(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length))[who], o = { who, J: m.def.J, fing: m.def.fing, tips: m.def.tips, H: m.def.H, parts: {} };
+// the game has y up and he looks towards -z; Blender has z up: (x, y, z) becomes (-x, z, y), which is a plain turn and no mirror
+for (const k of ['skin', 'gear', 'hair']) { const g = m[k], P = g.attributes.position, U = g.attributes.uv, C = g.attributes.c, N = g.attributes.normal, n = P.count, W = g.attributes.skinWeight, B = g.attributes.skinIndex, q = { p: [], u: [], c: [], n: [], w: [], b: [], i: [...g.index.array] }; for (let i = 0; i < n; i++) { q.p.push(-P.getX(i), P.getZ(i), P.getY(i)); q.n.push(-N.getX(i), N.getZ(i), N.getY(i)); q.u.push(U.getX(i), U.getY(i)); for (let j = 0; j < 4; j++) { q.w.push(+W.getComponent(i, j).toFixed(4)); q.b.push(B.getComponent(i, j)); } q.c.push(C.getX(i), C.getY(i), C.getZ(i), C.getW(i)); } o.parts[k] = q; }
+writeFileSync(`${out}/${from ? from.replace(/.*face(\d+).*/, 'body$1') : who}.json`, JSON.stringify(o)); console.log(who, 'handed over');
